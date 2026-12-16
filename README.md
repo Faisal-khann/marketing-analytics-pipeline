@@ -1,8 +1,12 @@
 # Marketing Analytics Pipeline
 
+[![Live Power BI Dashboard](https://img.shields.io/badge/Power%20BI-View%20Live%20Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiYmM0NTZjZDYtZWYxYy00OGEyLWI1ZTYtZmRjNTgyYWI2NzRlIiwidCI6IjQyYjUxMzUzLTZhMzctNDA5Zi1hMmZlLTc3OGE5YmUzMTllNCJ9)
+
 End-to-end data engineering and analytics pipeline built with **Databricks (PySpark)**, **AWS S3**, **PostgreSQL**, and **Power BI**.
 
 This repository implements a **Medallion Architecture (Bronze -> Silver -> Gold)**, syncs curated Parquet tables to an AWS S3 external volume, loads `902,755` deduplicated session rows into PostgreSQL for SQL analysis, and serves a 4-page Power BI report.
+
+> **Interactive Report:** [Open Dashboard](https://app.powerbi.com/view?r=eyJrIjoiYmM0NTZjZDYtZWYxYy00OGEyLWI1ZTYtZmRjNTgyYWI2NzRlIiwidCI6IjQyYjUxMzUzLTZhMzctNDA5Zi1hMmZlLTc3OGE5YmUzMTllNCJ9) : 4 pages covering Executive Marketing Overview, Traffic Source & Campaign, Geography Performance, and Device Performance.
 
 ---
 
@@ -18,10 +22,11 @@ This project builds a repeatable end-to-end data pipeline that:
 4. Cleans, deduplicates, and standardizes session-level records;
 5. Stores a partitioned, reusable Silver dataset in Snappy Parquet on AWS S3;
 6. Builds business-ready Gold aggregate tables for core marketing KPIs;
-7. Loads session-level data into PostgreSQL for ad-hoc SQL analysis; and
-8. Exposes executive insights through an interactive 4-page Power BI dashboard.
+7. Loads session-level data into PostgreSQL for ad-hoc SQL analysis;
+8. Benchmarks PostgreSQL query performance with `EXPLAIN ANALYZE` and indexing; and
+9. Exposes executive insights through an interactive 4-page Power BI dashboard.
 
-The goal is not simply to build a dashboard; it is to demonstrate how raw, semi-structured event data is engineered into reliable, analysis-ready information.
+The goal is not simply to build a dashboard—it is to demonstrate how raw, semi-structured event data is engineered into reliable, analysis-ready information.
 
 ---
 
@@ -166,7 +171,7 @@ The goal is not simply to build a dashboard; it is to demonstrate how raw, semi-
    - `sql/schema/05_indexes.sql`
    *(Skip `sql/schema/04_data_copying.sql` and duplicate `data_alteration.sql` files to avoid duplicate loads.)*
 9. Confirm `SELECT COUNT(*) FROM fact_sessions;` returns `902,755`, then run `sql/analytical_queries/01_marketing_analysis.sql`.
-10. Open `powerbi/marketing_analytics.pbix` and refresh the report.
+10. Open `powerbi/marketing_analytics.pbix` and refresh the report, or explore the [Live Power BI Dashboard](YOUR_LIVE_POWER_BI_URL_HERE).
 
 ---
 
