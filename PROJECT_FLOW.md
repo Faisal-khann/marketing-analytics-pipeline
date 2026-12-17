@@ -6,7 +6,7 @@ The row counts and totals below were measured on 16 Dec 2026 from [data/raw/trai
 
 ---
 
-## 1. The flow at a glance
+## 1. The flow at a glance.
 
 ```text
 [1] SOURCE        Kaggle "GA Customer Revenue Prediction" train.csv
