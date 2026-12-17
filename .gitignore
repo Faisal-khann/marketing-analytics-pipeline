@@ -1,0 +1,52 @@
+# Python & Virtual Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+
+# Raw & Processed Data (keep folder structure)
+data/raw/*
+data/processed/*
+data/sample/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/sample/.gitkeep
+
+# Generated & Large Data Files
+*.csv
+*.parquet
+*.json
+*.zip
+*.gz
+
+
+# Notebooks & BI Tools
+.ipynb_checkpoints/
+# Power BI temporary / local cache files
+*.pbix.tmp
+*.tmp
+~*
+
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Personal Notes / Interview Prep
+interview-revision-q-a.md
+project_overview.md
